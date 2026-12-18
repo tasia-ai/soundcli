@@ -8,6 +8,8 @@ Own your music. soundcli downloads your YouTube, SoundCloud, and Spotify librari
 
 See [Docker Compose setup and REST API documentation](soundcli-api/README.md#run-with-docker-compose) for the self-hosted service. Run Compose from the repository root.
 
+[PHP client and command-line examples](php/README.md) require PHP 8.0+ with cURL.
+
 ## Get started
 
 You only have to do this once. soundcli handles the rest itself.
