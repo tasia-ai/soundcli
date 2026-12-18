@@ -2,6 +2,28 @@
 
 A single-user service for [baairon/soundcli](https://github.com/baairon/soundcli), pinned to npm package sndcli 1.7.0. Uses its headless commands and the current OS user's library. Streaming plays audio in your client. This service does not control the terminal player.
 
+## Run with Docker Compose
+
+From the repository root, use Docker with Compose v2. Create the key once in a new checkout. The command refuses to overwrite an existing .env file.
+
+```bash
+(umask 077; set -C; printf 'API_KEY=%s\n' "$(openssl rand -hex 32)" > .env)
+docker compose up -d --build --wait
+curl -fsS http://127.0.0.1:8788/health
+```
+
+For the examples below, export the same key and base URL in your shell.
+
+```bash
+export API_KEY="$(sed -n 's/^API_KEY=//p' .env)"
+export BASE=http://127.0.0.1:8788
+curl -fsS -H "Authorization: Bearer $API_KEY" "$BASE/v1/library"
+```
+
+Compose publishes only on host loopback. Set SOUNDCLI_PORT in .env to change the host port and adjust BASE accordingly. The service runs as node and stores music, settings, helper tools and queue data in a named volume mounted at /home/node. The default library is /home/node/Music/soundcli. This starts with a separate collection from the desktop app. The image installs the pinned npm release of sndcli. Changes to the upstream CLI source in the checkout are not compiled into the image.
+
+Use `docker compose logs -f api` to follow logs. Use `docker compose down` to stop and retain the volume. Adding `-v` deletes the collection and settings.
+
 ## Run locally
 
 Use Node.js 24 LTS and npm. In the extracted directory, run the following in Bash.

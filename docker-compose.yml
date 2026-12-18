@@ -1,0 +1,19 @@
+name: soundcli
+services:
+  api:
+    build: .
+    init: true
+    restart: unless-stopped
+    stop_grace_period: 30s
+    environment:
+      API_KEY: "${API_KEY:?Set API_KEY in .env or your shell}"
+    ports:
+      - "127.0.0.1:${SOUNDCLI_PORT:-8788}:8788"
+    volumes:
+      - soundcli-home:/home/node
+    security_opt:
+      - no-new-privileges:true
+    cap_drop:
+      - ALL
+volumes:
+  soundcli-home:

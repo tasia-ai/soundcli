@@ -4,6 +4,10 @@
 
 Own your music. soundcli downloads your YouTube, SoundCloud, and Spotify libraries to your computer and plays them offline, straight from your terminal. Every song lands on your own drive as a real file, yours to keep and ready the moment you want it.
 
+## HTTP API in this fork
+
+See [Docker Compose setup and REST API documentation](soundcli-api/README.md#run-with-docker-compose) for the self-hosted service. Run Compose from the repository root.
+
 ## Get started
 
 You only have to do this once. soundcli handles the rest itself.

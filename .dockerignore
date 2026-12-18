@@ -1,0 +1,6 @@
+**
+!soundcli-api/
+soundcli-api/**
+!soundcli-api/package.json
+!soundcli-api/package-lock.json
+!soundcli-api/server.js
